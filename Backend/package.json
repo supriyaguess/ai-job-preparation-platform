@@ -4,8 +4,9 @@
   "description": "A full-stack Gen AI application that helps candidates prepare for technical interviews through AI-powered resume analysis, job description matching, skill gap detection, and personalized interview questions.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js"
+  "start": "node server.js",
+  "dev": "nodemon server.js",
+  "postinstall": "puppeteer browsers install chrome"
   },
   "repository": {
     "type": "git",
