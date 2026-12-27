@@ -8,7 +8,10 @@ const app = express(); // initiate server -> create serevre instance
 app.use(express.json()); // use middleware to parse incoming JSON requests
 app.use(cookieParser())
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin:[
+        "http://localhost:5173",
+        "https://ai-job-preparation-platform-1-0gkt.onrender.com"
+    ],
     credentials:true
 }))
 
