@@ -1,23 +1,33 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../auth.form.scss";
 import { useNavigate, Link } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 
 const Login = () => {
   const { loading, handleLogin } = useAuth();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError("");
+    setSubmitting(true);
+    try {
+      await handleLogin({ email, password });
+      navigate("/");
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || "Unable to log in. Check your details and try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    handleLogin({email, password})
-    navigate('/')
-  }
-  if(loading) {
-    return(<main><h1>Loading..... </h1></main>)
+  if (loading) {
+    return <main><h1>Loading.....</h1></main>;
   }
 
   return (
@@ -36,6 +46,7 @@ const Login = () => {
               id="email"
               name="email"
               placeholder="Enter email address"
+              required
             />
           </div>
 
@@ -49,10 +60,14 @@ const Login = () => {
               id="password"
               name="password"
               placeholder="Enter password"
+              required
             />
           </div>
 
-          <button className="button primary-button">Login</button>
+          {error && <p className="auth-error" role="alert">{error}</p>}
+          <button className="button primary-button" disabled={submitting}>
+            {submitting ? "Logging in..." : "Login"}
+          </button>
         </form>
 
         <p>

@@ -1,16 +1,23 @@
-# React + Vite
+# AI Job Preparation Platform — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite frontend for authentication, AI interview preparation reports,
+recent report history, and ATS resume PDF downloads.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+The frontend runs at `http://localhost:5173` and calls the backend at
+`http://localhost:3000`. Start the backend separately; authenticated requests
+use the JWT cookie.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Main flows
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Register or log in, then create a report with a job description and either a
+  PDF resume or a self-description.
+- Reopen saved reports from **Recent Reports**.
+- Load a report directly at `/interview/:interviewId`.
+- Download the generated ATS resume PDF from the report page.

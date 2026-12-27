@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate , Link  } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 
@@ -9,13 +9,23 @@ const Register = () => {
   const [username, setUsername] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [submitting, setSubmitting] = useState(false)
 
   const{loading, handleRegister } = useAuth()
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await handleRegister({username, email, password})
-    navigate("/")
+    setError("")
+    setSubmitting(true)
+    try {
+      await handleRegister({username, email, password})
+      navigate("/")
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || "Unable to create your account. Try again.")
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if(loading) {
@@ -33,10 +43,11 @@ const Register = () => {
             <label htmlFor="username">Username</label>
             <input
             onChange={(e)=> { setUsername(e.target.value)}}
-              type="username"
+              type="text"
               id="username"
               name="username"
               placeholder="Enter username"
+              required
             />
           </div>
 
@@ -48,6 +59,7 @@ const Register = () => {
               id="email"
               name="email"
               placeholder="Enter email address"
+              required
             />
           </div>
 
@@ -59,10 +71,14 @@ const Register = () => {
               id="password"
               name="password"
               placeholder="Enter password"
+              required
             />
           </div>
 
-          <button className="button primary-button">Register</button>
+          {error && <p className="auth-error" role="alert">{error}</p>}
+          <button className="button primary-button" disabled={submitting}>
+            {submitting ? "Creating account..." : "Register"}
+          </button>
         </form>
 
         <p>Already have an account? <Link to={"/login"}>Login</Link></p>

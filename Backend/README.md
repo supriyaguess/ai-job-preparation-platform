@@ -24,14 +24,29 @@ A full-stack Gen AI application that helps candidates prepare for technical inte
 
 🚧 Currently under development.
 
-## Setup
+## Run locally
 
 ```bash
-git clone https://github.com/supriyaguess/ai-job-preparation-platform.git
-cd ai-job-preparation-platform
+npm install
+npm start
 ```
 
-Installation and environment setup instructions will be updated as development progresses.
+Configure `MONGO_URI`, `JWT_SECRET`, and `GOOGLE_GENAI_API_KEY` in `Backend/.env`
+before starting the server. It listens on port `3000`.
+
+## Interview API
+
+Interview report routes require the authenticated JWT cookie.
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/interview` | Generate and save a report; send `jobDescription` plus either `resume` (PDF) or `selfDescription` as multipart form data. |
+| `GET` | `/api/interview` | List the signed-in user's reports, newest first. |
+| `GET` | `/api/interview/:interviewId` | Fetch one report owned by the signed-in user. |
+| `GET` | `/api/interview/:interviewId/resume` | Generate and download a job-tailored ATS resume PDF for that report. |
+
+Generated reports include an AI-created, role-specific title. PDF output is
+rendered with Puppeteer.
 
 ## Author
 

@@ -1,0 +1,486 @@
+.interview-page {
+  --line: #29303c;
+  --panel: #171d29;
+  --panel-soft: #1d2431;
+  --muted: #9ba3b2;
+  --pink: #ef4f97;
+
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 220px minmax(420px, 1fr) 210px;
+  background:
+    radial-gradient(circle at 72% 2%, rgb(46 72 124 / 18%), transparent 24%),
+    #151b27;
+  color: #f4f5f7;
+
+  &--status {
+    display: grid;
+    place-items: center;
+    color: #aab1bf;
+  }
+}
+
+.interview-nav {
+  min-height: 100vh;
+  padding: 2.2rem 1.25rem;
+  border-right: 1px solid var(--line);
+  background: rgb(20 25 35 / 96%);
+
+  &__label {
+    margin: 0 0 1.1rem 0.6rem;
+    color: #7f8797;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  button {
+    width: 100%;
+    min-height: 42px;
+    margin-bottom: 0.12rem;
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: #8f96a5;
+    font: inherit;
+    font-size: 0.78rem;
+    text-align: left;
+    cursor: pointer;
+
+    &.active,
+    &:hover {
+      background: linear-gradient(90deg, rgb(230 55 119 / 18%), rgb(230 55 119 / 2%));
+      color: #ed3d86;
+    }
+  }
+}
+
+.nav-icon {
+  width: 1rem;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: currentColor;
+  font-size: 0.9rem;
+
+  &--code {
+    font-size: 0.68rem;
+    font-weight: 800;
+  }
+}
+
+.interview-content {
+  min-width: 0;
+  padding: 1.65rem 2.2rem 3rem;
+  border-right: 1px solid var(--line);
+}
+
+.report-title {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+
+  p {
+    margin: 0 0 0.4rem;
+    color: #ef4f97;
+    font-size: 0.65rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    color: #f4f5f7;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    line-height: 1.3;
+  }
+
+  &__error {
+    display: block;
+    margin-top: 0.4rem;
+    color: #f08a9e;
+    font-size: 0.68rem;
+  }
+}
+
+.resume-download {
+  flex: 0 0 auto;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #783052;
+  border-radius: 0.4rem;
+  background: #351c2d;
+  color: #f28ab5;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 650;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #452138;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+.content-heading {
+  height: 54px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  span {
+    padding-top: 0.15rem;
+    color: #929aaa;
+    font-size: 0.72rem;
+  }
+}
+
+.question-list {
+  display: grid;
+  gap: 0.58rem;
+}
+
+.question-card {
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: var(--panel);
+
+  &--open {
+    border-color: #303949;
+  }
+
+  > button {
+    width: 100%;
+    min-height: 58px;
+    padding: 0.85rem 1.15rem;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 20px;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    color: #f1f2f5;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+}
+
+.question-number {
+  color: #dc4a8a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.question-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.question-chevron {
+  justify-self: end;
+  color: #798294;
+  font-size: 0.8rem;
+  transform: rotate(180deg);
+}
+
+.question-card--open .question-chevron {
+  transform: rotate(0);
+}
+
+.question-answer {
+  margin: 0 1.15rem 1rem 3.15rem;
+
+  section {
+    margin-top: 0.25rem;
+  }
+
+  h2 {
+    margin: 0 0 0.38rem;
+    color: #55bda2;
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  section:first-child h2 {
+    color: #8f9aaa;
+  }
+
+  p {
+    margin: 0;
+    color: #c7ccd5;
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+}
+
+.interview-insights {
+  min-width: 0;
+  padding: 1.35rem 1.15rem;
+  background: rgb(21 27 38 / 82%);
+}
+
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__label {
+    align-self: flex-end;
+    margin: 0 0 0.45rem;
+    color: #8f97a7;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__summary {
+    margin: 0.55rem 0 1.35rem;
+    color: #65c38b;
+    font-size: 0.67rem;
+  }
+}
+
+.score-ring {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  circle {
+    fill: none;
+    stroke-width: 7;
+  }
+
+  &__track {
+    stroke: #303a48;
+  }
+
+  &__progress {
+    stroke: #57cf98;
+    stroke-linecap: round;
+  }
+
+  div {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  strong {
+    font-size: 1.85rem;
+    line-height: 1;
+  }
+
+  span {
+    margin: 0 0 0.12rem 0.12rem;
+    color: #a9b0bd;
+    font-size: 0.62rem;
+  }
+}
+
+.skill-gaps {
+  h2 {
+    margin: 0 0 0.7rem;
+    color: #8f97a7;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+.skill-gap {
+  margin: 0 0 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border-left: 2px solid;
+  border-radius: 0.22rem;
+  font-size: 0.68rem;
+  line-height: 1.25;
+
+  &--high {
+    border-color: #ef5b73;
+    background: rgb(161 63 86 / 14%);
+    color: #ef9b9b;
+  }
+
+  &--medium {
+    border-color: #b89a51;
+    background: rgb(183 145 70 / 12%);
+    color: #d8bc78;
+  }
+
+  &--low {
+    border-color: #54b993;
+    background: rgb(84 185 147 / 10%);
+    color: #82cda9;
+  }
+}
+
+.roadmap {
+  &__timeline {
+    padding-top: 0.15rem;
+  }
+}
+
+.roadmap-day {
+  position: relative;
+  min-height: 92px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+
+  &__line {
+    position: absolute;
+    top: -10px;
+    bottom: -10px;
+    left: 7px;
+    width: 1px;
+    background: #df4c79;
+  }
+
+  &__dot {
+    position: relative;
+    z-index: 1;
+    width: 15px;
+    height: 15px;
+    margin-top: 0.35rem;
+    border: 2px solid #df4c79;
+    border-radius: 50%;
+    background: #171d29;
+  }
+
+  &__body {
+    padding-bottom: 1.25rem;
+
+    p {
+      margin: 0 0 0.55rem;
+      color: #edf0f4;
+      font-size: 0.82rem;
+
+      strong {
+        margin-right: 0.55rem;
+        color: #dc4a79;
+        font-size: 0.68rem;
+      }
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: #aeb5c2;
+      font-size: 0.75rem;
+      line-height: 1.7;
+    }
+
+    li::marker {
+      color: #8790a0;
+      font-size: 0.55rem;
+    }
+  }
+}
+
+@media (max-width: 980px) {
+  .interview-page {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .interview-insights {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    border-top: 1px solid var(--line);
+  }
+
+  .interview-content {
+    border-right: 0;
+  }
+
+  .score-card {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .interview-page {
+    display: block;
+  }
+
+  .interview-nav {
+    min-height: auto;
+    padding: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+
+    &__label {
+      display: none;
+    }
+
+    button {
+      margin: 0;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.68rem;
+    }
+  }
+
+  .interview-content {
+    padding: 1.25rem 0.75rem 2rem;
+  }
+
+  .report-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .question-card > button {
+    grid-template-columns: 38px minmax(0, 1fr) 16px;
+  }
+
+  .question-answer {
+    margin-left: 1.15rem;
+  }
+
+  .interview-insights {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    padding: 1.25rem 0.75rem;
+  }
+
+  .score-card__label {
+    align-self: center;
+  }
+}
