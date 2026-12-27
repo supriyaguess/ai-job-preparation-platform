@@ -1,4 +1,4 @@
-process.env.PUPPETEER_CACHE_DIR ||= require("../../.puppeteerrc.cjs").cacheDirectory;
+require("../../.puppeteerrc.cjs"); // sets the Chrome cache path, must stay above puppeteer
 
 const puppeteer = require("puppeteer");
 
