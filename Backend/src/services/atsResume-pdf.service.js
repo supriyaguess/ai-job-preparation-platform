@@ -1,3 +1,5 @@
+process.env.PUPPETEER_CACHE_DIR ||= require("../../.puppeteerrc.cjs").cacheDirectory;
+
 const puppeteer = require("puppeteer");
 
 function escapeHtml(value) {
@@ -95,10 +97,10 @@ function renderResumeHtml(resume) {
 }
 
 async function generateAtsResumePdf(resume) {
-  const browser = await puppeteer.launch({ 
+  const browser = await puppeteer.launch({
     headless: true,
     args: ["--no-sandbox", "--disable-setuid-sandbox"],
-   });
+  });
 
   try {
     const page = await browser.newPage();
