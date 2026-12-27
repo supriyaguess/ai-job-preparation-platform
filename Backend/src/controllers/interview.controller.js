@@ -123,12 +123,14 @@ async function generateAtsResumePdfController(req, res) {
       .set("Content-Disposition", `attachment; filename="${filename}.pdf"`)
       .send(pdf);
   } catch (error) {
-    console.error("Generate ATS Resume PDF Error:", error);
+  console.error("Generate ATS Resume PDF Error:", error.message);
+  console.error(error.stack);
 
-    return res.status(500).json({
-      message: "Failed to generate ATS resume PDF",
-    });
-  }
+  return res.status(500).json({
+    message: "Failed to generate ATS resume PDF",
+    error: error.message,
+  });
+}
 }
 
 module.exports = {
